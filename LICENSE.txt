@@ -1,0 +1,15 @@
+Copyright (c) 2026 Vinícius Almendanha de Souza (Forja Tech)
+
+Todos os direitos reservados.
+
+Este projeto é um site de demonstração (portfólio) criado por Vinícius
+Almendanha de Souza (Forja Tech). O negócio, a marca, os textos, os preços
+e as demais informações exibidas são fictícios, criados apenas para fins
+de demonstração.
+
+Nenhuma parte deste código-fonte, do design ou do conteúdo pode ser
+copiada, reproduzida, modificada, distribuída ou utilizada comercialmente,
+no todo ou em parte, sem autorização prévia e por escrito do autor.
+
+Para solicitar autorização de uso ou contratar um site semelhante, entre
+em contato com o autor pelos canais indicados em seu perfil.
