@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Brisa Limpa Lavanderia — site de demonstração de lavanderia fictícia em São Roque-SP.">
+<title>Brisa Limpa Lavanderia — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f7f5f2;--surface:#ffffff;--surface2:#ece7df;--text:#211d19;--muted:#4f4a42;--accent:#0b5f6e;--btn-text:#ffffff;--border:#d6cec0;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#171412;--surface:#26221e;--surface2:#37312a;--text:#f5f0e8;--muted:#ddd5c6;--accent:#7fd4e6;--btn-text:#062a30;--border:#5a5142;--header:#1f1b17;--shadow:0 4px 18px rgba(0,0,0,.45)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.container{width:min(1120px,92%);margin:0 auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--btn-text);padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:var(--btn-text);font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent);color:var(--btn-text);text-align:center;font-size:.88rem;padding:.45rem 1rem;font-weight:600}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;position:relative}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600;text-decoration:none}
+nav.main-nav a:hover{text-decoration:underline}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.35rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:var(--btn-text);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem;text-decoration:none}
+.btn:hover{opacity:.92}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{font-size:1.12rem;margin-bottom:.35rem}
+.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.price{font-weight:800;color:var(--accent);font-size:1.1rem}
+.tag{display:inline-block;background:var(--surface2);color:var(--text);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;align-items:end}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select{padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;min-width:200px}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.filter-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--btn-text);border-color:var(--accent)}
+.sim{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.2rem}
+.result{background:var(--surface2);border-radius:12px;padding:1.1rem 1.3rem}
+.result p{margin-bottom:.3rem}
+.result .total{font-size:1.35rem;font-weight:800;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.step h3{margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.95rem}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.testimonial p{margin-bottom:.7rem}
+.testimonial .who{font-weight:700;color:var(--accent)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-grid address{font-style:normal;color:var(--muted)}
+.contact-img{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.12);aspect-ratio:4/3;object-fit:cover;width:100%}
+footer.site-footer{background:var(--header);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.4rem}
+.empty-msg{color:var(--muted);font-weight:600}
+@media (max-width:760px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none}nav.main-nav.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--header);border-bottom:1px solid var(--border);padding:1rem 4%}nav.main-nav ul{flex-direction:column;gap:.7rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="topbar">Site de demonstração • Portfólio — empresa fictícia, sem atendimento real</div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="#inicio">Brisa <span>Limpa</span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button>
+<nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+<ul>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#simulador">Simular pedido</a></li>
+<li><a href="#como-funciona">Como funciona</a></li>
+<li><a href="#depoimentos">Depoimentos</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+<div>
+<h1>Roupa limpa e passada, <em>sem perder o fim de semana</em></h1>
+<p>Lavagem por quilo, peças delicadas, edredons e planos mensais, com coleta e entrega em São Roque. Monte seu pedido no simulador e veja a estimativa antes de chamar.</p>
+<a class="btn" href="#simulador">Simular meu pedido</a>
+<a class="btn secondary" href="#servicos">Ver os serviços</a>
+</div>
+<img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fileira de máquinas de lavar de uma lavanderia" width="1200" height="900">
+</div>
+</section>
+<section id="servicos">
+<div class="container">
+<h2>Serviços e valores de referência</h2>
+<p class="section-sub">Busque pelo serviço ou filtre por tipo. Valores de referência de demonstração, para comparar antes de pedir atendimento.</p>
+<div class="toolbar">
+<div class="field">
+<label for="busca">Buscar serviço</label>
+<input type="search" id="busca" placeholder="Ex.: edredom, delicada, passar...">
+</div>
+</div>
+<div class="filters" role="group" aria-label="Filtrar por tipo de serviço">
+<button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+<button class="filter-btn" type="button" data-filter="dia-a-dia" aria-pressed="false">Dia a dia</button>
+<button class="filter-btn" type="button" data-filter="delicadas" aria-pressed="false">Delicadas</button>
+<button class="filter-btn" type="button" data-filter="casa" aria-pressed="false">Casa</button>
+<button class="filter-btn" type="button" data-filter="passar" aria-pressed="false">Só passar / planos</button>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-cat="dia-a-dia" data-name="lavar secar roupa dia a dia kg cesta">
+<img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cesto de roupas aguardando lavagem em lavanderia" width="1200" height="750">
+<div class="card-body"><span class="tag">Dia a dia</span><h3>Lavagem do Dia a Dia — por kg</h3><p>Roupas de uso diário lavadas, secas e dobradas, prontas para guardar. Cobrança simples por quilo.</p><p class="price">R$ 18,90 / kg</p></div>
+</article>
+<article class="card" data-cat="dia-a-dia" data-name="lavar passar camisa social kg">
+<img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mãos dobrando roupas lavadas e passadas sobre uma cama" width="1200" height="750">
+<div class="card-body"><span class="tag">Dia a dia</span><h3>Lavar e Passar — por kg</h3><p>Lavagem completa com passagem das peças, ideal para a rotina da semana de trabalho.</p><p class="price">R$ 24,90 / kg</p></div>
+</article>
+<article class="card" data-cat="delicadas" data-name="peca delicada seda trico especial">
+<img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pessoa segurando pilha de tricôs dobrados e limpos" width="1200" height="750">
+<div class="card-body"><span class="tag">Delicadas</span><h3>Peças Delicadas — por peça</h3><p>Tricôs, sedas e peças com etiqueta especial, lavadas separadamente com produto neutro.</p><p class="price">R$ 22,90 / peça</p></div>
+</article>
+<article class="card" data-cat="delicadas" data-name="terno vestido festa lavagem especial">
+<img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Roupas dentro do tambor de uma máquina de lavar em funcionamento" width="1200" height="750">
+<div class="card-body"><span class="tag">Delicadas</span><h3>Lavagem Especial — ternos e vestidos</h3><p>Cuidado reforçado para ternos, vestidos de festa e peças estruturadas, com embalagem protetora.</p><p class="price">R$ 39,90 / peça</p></div>
+</article>
+<article class="card" data-cat="casa" data-name="edredom cobertor manta casa">
+<img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Máquina de lavar doméstica em lavanderia clara e organizada" width="1200" height="750">
+<div class="card-body"><span class="tag">Casa</span><h3>Edredons e Cobertores</h3><p>Lavagem de edredons, mantas e cobertores de casal e solteiro, com secagem completa anti-odor.</p><p class="price">R$ 49,90 / peça</p></div>
+</article>
+<article class="card" data-cat="casa" data-name="tapete cortina casa lavagem">
+<img src="https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Interior de lavanderia com fileiras de máquinas e carrinhos" width="1200" height="750">
+<div class="card-body"><span class="tag">Casa</span><h3>Tapetes e Cortinas</h3><p>Tapetes e cortinas lavados com equipamento adequado ao tamanho e ao tecido de cada peça.</p><p class="price">R$ 59,90 / peça</p></div>
+</article>
+<article class="card" data-cat="passar" data-name="passar roupa camisa ferro servico">
+<img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Máquinas de lavar industriais de aço inox em lavanderia" width="1200" height="750">
+<div class="card-body"><span class="tag">Só passar</span><h3>Só Passar — por kg</h3><p>Você entrega lavado e recebe tudo passado e dobrado ou no cabide, como preferir.</p><p class="price">R$ 14,90 / kg</p></div>
+</article>
+<article class="card" data-cat="passar" data-name="plano mensal assinatura familia pacote">
+<img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fileira de máquinas de lavar de lavanderia self-service" width="1200" height="750">
+<div class="card-body"><span class="tag">Só passar</span><h3>Plano Mensal Família</h3><p>Pacote mensal para famílias: coleta semanal, prioridade na entrega e desconto sobre o valor por quilo.</p><p class="price">R$ 299,90 / mês</p></div>
+</article>
+</div>
+<p class="empty-msg" id="emptyMsg" hidden>Nenhum serviço encontrado para essa busca. Tente outro termo ou limpe o filtro.</p>
+</div>
+</section>
+<section id="simulador">
+<div class="container">
+<h2>Simule seu pedido</h2>
+<p class="section-sub">Escolha o serviço, a quantidade aproximada e a entrega. A estimativa aparece na hora, com parcelamento — sem compromisso.</p>
+<div class="sim">
+<form id="simForm">
+<div class="sim-grid">
+<div class="field">
+<label for="servicoBase">Serviço principal (por kg)</label>
+<select id="servicoBase">
+<option value="18.90">Lavar e secar — R$ 18,90/kg</option>
+<option value="24.90" selected>Lavar e passar — R$ 24,90/kg</option>
+<option value="14.90">Só passar — R$ 14,90/kg</option>
+</select>
+</div>
+<div class="field">
+<label for="quilos">Quantidade (kg)</label>
+<input type="number" id="quilos" min="1" max="50" step="1" value="5">
+</div>
+<div class="field">
+<label for="adicional">Peça adicional</label>
+<select id="adicional">
+<option value="0" selected>Nenhuma</option>
+<option value="49.90">Edredom — R$ 49,90</option>
+<option value="39.90">Terno ou vestido especial — R$ 39,90</option>
+<option value="59.90">Tapete ou cortina — R$ 59,90</option>
+</select>
+</div>
+<div class="field">
+<label for="entrega">Coleta e entrega</label>
+<select id="entrega">
+<option value="0">Levar e buscar na loja — grátis</option>
+<option value="10">Coleta e entrega em São Roque — R$ 10,00</option>
+<option value="18">Coleta e entrega na região — R$ 18,00</option>
+</select>
+</div>
+<div class="field">
+<label for="urgencia">Prazo</label>
+<select id="urgencia">
+<option value="1">Normal (48h) — sem acréscimo</option>
+<option value="1.3">Expresso (24h) — +30%</option>
+</select>
+</div>
+</div>
+<button class="btn" type="submit">Calcular estimativa</button>
+</form>
+<div class="result" id="resultado" aria-live="polite">
+<p>Preencha os dados e clique em <strong>Calcular estimativa</strong> para ver o valor estimado do seu pedido.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="como-funciona" aria-labelledby="titulo-como">
+<div class="container">
+<h2 id="titulo-como">Como funciona</h2>
+<p class="section-sub">Da coleta à entrega, em três passos simples.</p>
+<div class="steps">
+<div class="step"><h3>1. Separe e simule</h3><p>Separe as roupas, pese aproximadamente e simule o pedido para saber a estimativa antes.</p></div>
+<div class="step"><h3>2. Coleta ou entrega na loja</h3><p>Leve até a loja ou agende a coleta. Cada pedido é conferido, pesado e etiquetado na sua frente ou por foto.</p></div>
+<div class="step"><h3>3. Receba dobrado e pronto</h3><p>Em 48h (ou 24h no expresso) você recebe tudo lavado, passado e dobrado, pronto para guardar.</p></div>
+</div>
+</div>
+</section>
+<section id="depoimentos" aria-labelledby="titulo-depoimentos">
+<div class="container">
+<h2 id="titulo-depoimentos">Quem usa, recomenda</h2>
+<p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+<div class="testimonials">
+<div class="testimonial"><p>“O plano mensal acabou com a pilha de roupa do fim de semana. Coletam na terça e devolvem tudo passado.”</p><p class="who">Mariana C. — São Roque-SP</p></div>
+<div class="testimonial"><p>“Lavei dois edredons de casal que não cabiam na minha máquina. Voltaram cheirosos e bem secos.”</p><p class="who">Paulo H. — Mairinque-SP</p></div>
+<div class="testimonial"><p>“Simulei pelo site antes de levar as camisas do trabalho. O valor final foi exatamente o da estimativa.”</p><p class="who">Fernanda L. — São Roque-SP</p></div>
+</div>
+</div>
+</section>
+<section id="contato" aria-labelledby="titulo-contato">
+<div class="container contact-grid">
+<div>
+<h2 id="titulo-contato">Fale com a Brisa Limpa</h2>
+<p class="section-sub">Empresa fictícia, criada apenas para demonstração de portfólio.</p>
+<address>
+<p>Rua São Paulo, 456 — Centro<br>São Roque-SP — CEP 18130-000 (endereço fictício)</p>
+<p>Telefone/WhatsApp: (11) 90000-9027 (fictício)<br>E-mail: contato@brisalimpa.example</p>
+<p>Horário: segunda a sexta, das 8h às 18h; sábado, das 8h às 12h.</p>
+</address>
+</div>
+<div>
+<img class="contact-img" src="https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Interior de lavanderia com máquinas e carrinhos de roupa" width="800" height="600">
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><strong>Brisa Limpa Lavanderia</strong> — site de demonstração criado para portfólio. Negócio, contatos e depoimentos são fictícios.</p>
+<p>Desenvolvido por Vinícius Almendanha de Souza — Analista de Suporte de TI e estudante de Sistemas para Internet (FATEC São Roque). HTML, CSS e JavaScript puros.</p>
+<p>Site criado por Vinícius Almendanha de Souza (Analista de Suporte de TI / FATEC Sistemas para Internet — HTML, JavaScript, Web Design).</p>
+<p>Imagens: Unsplash (uso livre). © 2026 Brisa Limpa Lavanderia — Demonstração.</p>
+</div>
+</footer>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<script>
+(function(){
+var menuBtn=document.getElementById('menuBtn');
+var nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',function(){
+var open=nav.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open?'true':'false');
+menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+});
+var filter='todos';
+var busca=document.getElementById('busca');
+var cards=Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+var emptyMsg=document.getElementById('emptyMsg');
+function apply(){
+var q=busca.value.trim().toLowerCase();
+var visible=0;
+cards.forEach(function(c){
+var okCat=(filter==='todos'||c.getAttribute('data-cat')===filter);
+var okQ=(!q||c.getAttribute('data-name').toLowerCase().indexOf(q)>-1);
+var show=okCat&&okQ;
+c.style.display=show?'':'none';
+if(show)visible++;
+});
+emptyMsg.hidden=visible>0;
+}
+document.querySelectorAll('.filter-btn').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.filter-btn').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+filter=b.getAttribute('data-filter');
+apply();
+});
+});
+busca.addEventListener('input',apply);
+var form=document.getElementById('simForm');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+var base=parseFloat(document.getElementById('servicoBase').value);
+var kg=parseInt(document.getElementById('quilos').value,10)||1;
+var adicional=parseFloat(document.getElementById('adicional').value);
+var entrega=parseFloat(document.getElementById('entrega').value);
+var fator=parseFloat(document.getElementById('urgencia').value);
+var subtotal=(base*kg+adicional)*fator;
+var total=subtotal+entrega;
+var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+document.getElementById('resultado').innerHTML='<p>Estimativa: <span class="total">'+fmt(total)+'</span></p><p>'+kg+' kg no serviço escolhido'+(adicional>0?' • peça adicional inclusa':'')+(fator>1?' • prazo expresso de 24h aplicado':' • prazo normal de 48h')+(entrega>0?' • coleta e entrega '+fmt(entrega):' • levar e buscar na loja, sem taxa')+'</p><p>Ou em até 3x de '+fmt(total/3)+' sem juros no cartão. Valor de demonstração — a pesagem final é feita na loja.</p>';
+});
+})();
+</script>
+</body>
+</html>
